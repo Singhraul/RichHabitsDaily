@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rich Habits Daily: simple daily habits for money and focus</title>
+<meta name="description" content="Practical daily habits for saving, spending and learning. Free weekly email, short articles and a daily habit tracker.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Rich Habits Daily">
+<meta property="og:description" content="Practical daily habits for money, focus and growth.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"The Rich Habits Daily","description":"Practical daily habits for money, focus and growth.","sameAs":["https://www.facebook.com/TheRichHabitsDaily"]}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="index.html">The Rich Habits Daily</a>
+    <nav aria-label="Main"><a href="#articles">Articles</a><a href="#resources">Resources</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Small habits. Better money. Every day.</h1>
+        <p class="lead">Short, practical ideas on saving, spending and learning that you can use today. Tick off today’s habits, build a streak and get one new idea in your inbox each week.</p>
+        <div class="btns">
+          <a class="btn primary" href="#join">Get the weekly email</a>
+          <a class="btn" data-link="facebook" href="#" target="_blank" rel="noopener">Follow on Facebook</a>
+        </div>
+      </div>
+      <div class="list" aria-labelledby="todayTitle">
+        <h2 id="todayTitle">Today’s habits <small id="count">0 of 5</small></h2>
+        <ul id="habits"></ul>
+        <p class="streak" id="streak" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="signup" id="join">
+      <h2>One habit a week, by email</h2>
+      <p>A short, practical note every week. No spam, and you can unsubscribe anytime.</p>
+      <form data-newsletter method="post" target="_blank">
+        <label class="sr" for="em" style="position:absolute;left:-9999px">Email address</label>
+        <input id="em" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+        <button type="submit">Subscribe</button>
+      </form>
+      <small>Your email is only used for this newsletter.</small>
+    </div>
+
+    <section id="articles">
+      <h2>Latest articles</h2>
+      <div class="posts">
+        <a class="post-card" href="posts/track-spending-30-days.html">
+          <h3>How to track your spending for 30 days</h3>
+          <p>A simple method that shows where your money really goes, with no app required.</p>
+        </a>
+        <!-- Add a new <a class="post-card"> for each new article. -->
+      </div>
+    </section>
+
+    <section id="resources">
+      <h2>Tools and resources</h2>
+      <p class="muted">Things worth knowing about. Some links may be affiliate links, which means I may earn a commission at no extra cost to you.</p>
+      <div class="cols">
+        <div class="res"><h3>Budgeting tool</h3><p>Add a short, honest description of a tool you actually use.</p><a href="#" rel="sponsored noopener" target="_blank">Visit</a></div>
+        <div class="res"><h3>Book or course</h3><p>Recommend something that helped you, and say why.</p><a href="#" rel="sponsored noopener" target="_blank">Visit</a></div>
+        <div class="res"><h3>Your own product</h3><p>A checklist, planner or template you made. This is usually your best earner.</p><a href="#" target="_blank" rel="noopener">Get it</a></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div>
+          <h2>Get in touch</h2>
+          <p class="muted">Questions, collaborations or sponsorship enquiries? Facebook messages usually get the fastest reply.</p>
+        </div>
+        <div class="methods">
+          <a data-link="facebook" href="#" target="_blank" rel="noopener">Facebook <span>The Rich Habits Daily</span></a>
+          <a data-link="email" href="#">Email <span data-text="email"></span></a>
+          <a data-link="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp <span data-text="phone"></span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span data-year></span> The Rich Habits Daily. For education only. This is not financial advice.</p>
+    <p>Some links are affiliate links. Streaks are saved only in your own browser.</p>
+  </footer>
+</div>
+<script src="site.js"></script>
+</body>
+</html>
