@@ -41,9 +41,35 @@ function emiCalculator(principal, annualRate, years) {
   return { emi, total: emi * months, interest: emi * months - principal };
 }
 
-function fdRdFuture(principal, monthly, annualRate, years, recurring) {
-  if (recurring) return sipFuture(monthly, annualRate, years);
-  return compoundInterest(principal, annualRate, years, 0, 1);
+function fdRdFuture(principal, monthly, annualRate, years, recurring, compoundsPerYear = 1) {
+  principal = numberValue(principal);
+  monthly = numberValue(monthly);
+  annualRate = numberValue(annualRate);
+  years = numberValue(years);
+  compoundsPerYear = compoundsPerYear === 4 ? 4 : 1;
+  if (!recurring) {
+    const periodicRate = annualRate / 100 / compoundsPerYear;
+    return principal * Math.pow(1 + periodicRate, compoundsPerYear * years);
+  }
+  const monthlyRate = Math.pow(1 + annualRate / 100 / compoundsPerYear, compoundsPerYear / 12) - 1;
+  const periods = years * 12;
+  return monthlyRate === 0
+    ? monthly * periods
+    : monthly * (Math.pow(1 + monthlyRate, periods) - 1) / monthlyRate;
+}
+
+function savingsGoalMonthly(target, saved, months, annualRate = 0) {
+  target = numberValue(target);
+  saved = numberValue(saved);
+  months = numberValue(months);
+  annualRate = numberValue(annualRate);
+  if (months <= 0) return target > saved ? target - saved : 0;
+  const remaining = Math.max(0, target - saved);
+  const monthlyRate = annualRate / 100 / 12;
+  if (remaining <= 0) return 0;
+  if (monthlyRate === 0) return remaining / months;
+  return remaining * monthlyRate * Math.pow(1 + monthlyRate, months)
+    / (Math.pow(1 + monthlyRate, months) - 1);
 }
 
 function formatMoney(amount, currency) {
@@ -159,13 +185,35 @@ function initCalculator() {
       const monthly = readNumber("monthly");
       const rate = readNumber("rate");
       const years = readNumber("years");
-      const mode = document.getElementById("depositMode").value;
-      result = fdRdFuture(principal, monthly, rate, years, mode === "rd");
+      const mode = document.getElementById("depositMode")?.value || "fd";
+      const compounds = document.getElementById("compounding")?.value === "quarterly" ? 4 : 1;
+      result = fdRdFuture(principal, monthly, rate, years, mode === "rd", compounds);
       const invested = mode === "rd" ? monthly * years * 12 : principal;
       document.getElementById("primaryResult").textContent = formatMoney(result, currency());
       document.getElementById("investedResult").textContent = formatMoney(invested, currency());
       document.getElementById("growthResult").textContent = formatMoney(Math.max(0, result - invested), currency());
-      document.getElementById("chart").innerHTML = chartLine(Array.from({ length: 11 }, (_, index) => fdRdFuture(principal, monthly, rate, years * index / 10, mode === "rd")));
+      document.getElementById("chart").innerHTML = chartLine(Array.from({ length: 11 }, (_, index) => fdRdFuture(principal, monthly, rate, years * index / 10, mode === "rd", compounds)));
+    } else if (type === "savings-goal") {
+      const target = readNumber("target");
+      const saved = readNumber("saved");
+      const rate = readNumber("rate");
+      const dateInput = document.getElementById("targetDate")?.value;
+      const targetDate = dateInput ? new Date(dateInput + "T00:00:00") : null;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      let months = 0;
+      if (targetDate && targetDate > today) {
+        months = (targetDate.getFullYear() - today.getFullYear()) * 12
+          + targetDate.getMonth() - today.getMonth();
+        if (targetDate.getDate() > today.getDate()) months += 1;
+      }
+      const monthly = targetDate && targetDate > today
+        ? savingsGoalMonthly(target, saved, months, rate)
+        : 0;
+      document.getElementById("primaryResult").textContent = formatMoney(monthly, currency()) + "/month";
+      document.getElementById("investedResult").textContent = formatMoney(saved, currency());
+      document.getElementById("growthResult").textContent = months + " months";
+      document.getElementById("chart").innerHTML = chartLine(Array.from({ length: 11 }, (_, index) => Math.min(target, saved + monthly * months * index / 10)));
     } else if (type === "compound") {
       const principal = readNumber("principal");
       const monthly = readNumber("monthly");
@@ -213,5 +261,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { compoundInterest, sipFuture, emiCalculator, fdRdFuture, formatMoney };
+  module.exports = { compoundInterest, sipFuture, emiCalculator, fdRdFuture, savingsGoalMonthly, formatMoney };
 }
