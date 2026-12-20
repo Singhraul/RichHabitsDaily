@@ -33,7 +33,6 @@ img, svg { max-width: 100%; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 .site-header { position: sticky; top: 0; z-index: 50; background: rgba(247,250,248,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
-.dark .site-header { background: rgba(9,27,45,.96); }
 .header-inner { max-width: 1180px; height: 76px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 28px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 800 16px/1.1 var(--head); letter-spacing: -.02em; }
 .brand strong { color: var(--emerald); }
@@ -44,7 +43,6 @@ img, svg { max-width: 100%; }
 .header-cta { text-decoration: none; background: var(--emerald); color: white; border-radius: 9px; padding: 10px 15px; font-size: 13px; font-weight: 800; }
 .header-cta:hover { background: var(--emerald-dark); }
 .menu-button { display: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 8px 10px; }
-.theme-button { min-height: 38px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 0 10px; cursor: pointer; font-size: 12px; font-weight: 800; }
 .mobile-nav { padding: 10px 24px 18px; border-top: 1px solid var(--line); }
 .mobile-nav a { display: block; padding: 10px 0; text-decoration: none; font-weight: 700; }
 
