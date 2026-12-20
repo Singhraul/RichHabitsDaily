@@ -182,6 +182,13 @@ img, svg { max-width: 100%; }
 .text-page h2 { margin-top: 34px; font: 800 24px var(--head); }
 .text-page p, .text-page li { color: var(--muted); }
 .text-page a { color: var(--emerald); }
+.glossary-page { max-width: 900px; }
+.glossary-index { display: flex; flex-wrap: wrap; gap: 7px; margin: 24px 0; }
+.glossary-index a { min-width: 40px; min-height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); text-decoration: none; font-weight: 800; }
+.glossary-list { margin: 0; }
+.glossary-list div { border-top: 1px solid var(--line); padding: 18px 0; scroll-margin-top: 90px; }
+.glossary-list dt { font: 800 18px var(--head); }
+.glossary-list dd { margin: 6px 0 0; color: var(--muted); }
 
 @media (max-width: 980px) {
   .hero { grid-template-columns: 1fr 330px; gap: 32px; }
