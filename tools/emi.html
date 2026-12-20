@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loan EMI Calculator | The Rich Habits Daily</title>
+  <meta name="description" content="Estimate a fixed-rate loan EMI, principal and total interest in INR or USD.">
+  <link rel="canonical" href="https://singhraul.github.io/RichHabitsDaily/tools/emi.html">
+  <meta property="og:type" content="website"><meta property="og:title" content="Loan EMI Calculator"><meta property="og:description" content="Estimate monthly loan payments."><meta property="og:url" content="https://singhraul.github.io/RichHabitsDaily/tools/emi.html">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://singhraul.github.io/RichHabitsDaily/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://singhraul.github.io/RichHabitsDaily/tools.html"},{"@type":"ListItem","position":3,"name":"EMI Calculator","item":"https://singhraul.github.io/RichHabitsDaily/tools/emi.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does EMI mean?","acceptedAnswer":{"@type":"Answer","text":"EMI means equated monthly installment, a regular loan payment."}},{"@type":"Question","name":"Is the EMI estimate exact?","acceptedAnswer":{"@type":"Answer","text":"No. Fees, insurance and changing interest rates can make the actual payment differ."}},{"@type":"Question","name":"Does the calculator include a prepayment?","acceptedAnswer":{"@type":"Answer","text":"No. It uses the original principal and term without prepayments or additional fees."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../"><span class="brand-mark">R</span><span>The Rich Habits <strong>Daily</strong></span></a><nav class="main-nav" aria-label="Primary navigation"><a href="../tools.html">Tools</a><a href="../learn.html">Learn</a><a href="../about.html">About</a></nav><a class="header-cta" data-link="facebook" href="#" target="_blank" rel="noopener">Follow</a><button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button></div><nav class="mobile-nav" id="mobile-menu" hidden><a href="../tools.html">Tools</a><a href="../learn.html">Learn</a><a href="../about.html">About</a></nav></header>
+<main id="main" class="content-width">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span><a href="../tools.html">Tools</a><span>/</span><span>Loan EMI</span></nav>
+  <section class="calculator-layout">
+    <form class="panel input-panel" data-calculator="emi"><h2>Loan inputs</h2>
+      <div class="currency-switch" aria-label="Currency"><button type="button" data-currency="INR" class="active">INR ₹</button><button type="button" data-currency="USD">USD $</button></div>
+      <div class="field"><label for="loan">Loan amount</label><input id="loan" data-default="loan" type="number" min="0" step="1000" value="1000000"></div>
+      <div class="field-row"><div class="field"><label for="rate">Annual interest (%)</label><input id="rate" data-default="rate" type="number" min="-100" max="100" step=".1" value="8"></div><div class="field"><label for="years">Loan term (years)</label><input id="years" data-default="years" type="number" min="0" max="50" step="1" value="10"></div></div>
+    </form>
+    <section class="panel result-panel" aria-live="polite"><p class="label">Estimated monthly EMI</p><p class="result-primary" id="primaryResult">—</p><p class="result-label">Under the entered assumptions</p><div class="result-grid"><div class="result-stat"><span>Principal</span><strong id="investedResult">—</strong></div><div class="result-stat"><span>Estimated interest</span><strong id="growthResult">—</strong></div><div class="result-stat"><span>Rate type</span><strong>Fixed</strong></div></div><div class="chart-wrap" id="chart"></div><p class="estimate-note">Estimate only. Actual EMI may differ.</p><div class="share-row"><button class="share-button" type="button" data-share="native">Share</button><button class="share-button" type="button" data-share="copy">Copy link</button><button class="share-button" type="button" data-share="whatsapp">WhatsApp</button><button class="share-button" type="button" data-share="facebook">Facebook</button></div></section>
+  </section>
+  <section class="explainer"><article class="panel"><h2>How EMI is estimated</h2><p>The EMI formula spreads principal and compound interest across monthly payments for a fixed term. It assumes an unchanged rate and no missed payments, fees or prepayments. In an amortizing loan, early payments usually contain more interest and later payments reduce principal faster. This estimate helps compare scenarios, not approve a loan. Education only, not financial advice.</p></article><article class="panel"><h2>Compare the full cost</h2><p>Review processing fees, insurance, prepayment charges and possible rate changes. The lowest monthly payment may not represent the lowest total cost.</p></article></section>
+  <section class="faq-list panel"><h2>Common questions</h2><details><summary>What does EMI mean?</summary><p>EMI means equated monthly installment.</p></details><details><summary>Is the EMI estimate exact?</summary><p>No. Fees, insurance and changing interest rates can make the actual payment differ.</p></details><details><summary>Does the calculator include a prepayment?</summary><p>No. It uses the original principal and term without prepayments or additional fees.</p></details></section>
+  <section class="related-tools panel"><h2>Related tools</h2><div class="related-grid"><a href="budget.html">50/30/20 budget</a><a href="emergency-fund.html">Emergency fund</a><a href="sip.html">SIP growth</a></div></section>
+</main>
+<footer class="site-footer"><div class="footer-bottom"><p>© <span data-year></span> The Rich Habits Daily.</p><p>Education only, not financial advice. Results are estimates.</p></div></footer><div class="toast" role="status" aria-live="polite"></div><script src="../site.js"></script><script src="calculators.js"></script>
+</body>
+</html>

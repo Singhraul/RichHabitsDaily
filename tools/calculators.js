@@ -33,6 +33,7 @@ function emiCalculator(principal, annualRate, years) {
   annualRate = numberValue(annualRate);
   years = numberValue(years);
   const months = years * 12;
+  if (principal <= 0 || months <= 0) return { emi: 0, total: 0, interest: 0 };
   const monthlyRate = annualRate / 100 / 12;
   const emi = monthlyRate === 0
     ? principal / months
@@ -193,7 +194,10 @@ function initCalculator() {
       const savings = income * .2;
       document.getElementById("primaryResult").textContent = formatMoney(income, currency());
       document.getElementById("investedResult").textContent = formatMoney(needs, currency());
-      document.getElementById("growthResult").textContent = formatMoney(wants + savings, currency());
+      document.getElementById("growthResult").textContent = formatMoney(wants, currency());
+      if (document.getElementById("savingsResult")) {
+        document.getElementById("savingsResult").textContent = formatMoney(savings, currency());
+      }
       document.getElementById("chart").innerHTML = chartLine([needs, wants, savings]);
     }
   };

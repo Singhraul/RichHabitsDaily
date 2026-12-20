@@ -19,26 +19,6 @@ $('[data-text="email"]').forEach(item => item.textContent = SITE.email);
 $('[data-link="whatsapp"]').forEach(link => link.href = "https://wa.me/" + SITE.whatsapp);
 $('[data-year]').forEach(item => item.textContent = new Date().getFullYear());
 
-const themeKey = "rh-theme";
-const storedTheme = localStorage.getItem(themeKey);
-if (storedTheme === "dark" || (!storedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-  document.body.classList.add("dark");
-}
-const headerInner = document.querySelector(".header-inner");
-if (headerInner) {
-  const themeButton = document.createElement("button");
-  themeButton.type = "button";
-  themeButton.className = "theme-button";
-  themeButton.setAttribute("aria-label", "Toggle dark mode");
-  themeButton.textContent = document.body.classList.contains("dark") ? "Light" : "Dark";
-  themeButton.addEventListener("click", () => {
-    const dark = document.body.classList.toggle("dark");
-    localStorage.setItem(themeKey, dark ? "dark" : "light");
-    themeButton.textContent = dark ? "Light" : "Dark";
-  });
-  headerInner.appendChild(themeButton);
-}
-
 const menuButton = document.querySelector(".menu-button");
 const mobileMenu = document.querySelector(".mobile-nav");
 if (menuButton && mobileMenu) {

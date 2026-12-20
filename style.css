@@ -23,12 +23,6 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--background); color: var(--ink); font-family: var(--body); line-height: 1.65; -webkit-font-smoothing: antialiased; }
-body.dark {
-  --ink: #edf5f1; --muted: #aab9c3; --line: #263d50; --surface: #10253a;
-  --background: #091b2d; --navy: #061425; --mint: #17372f; --mint-2: #1d493d;
-  --blue-pale: #172e48; --coral-pale: #402a25; --gold-pale: #43371f;
-  --shadow: 0 14px 38px rgba(0, 0, 0, .22); color-scheme: dark;
-}
 button, input, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; }
