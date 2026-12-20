@@ -1,107 +1,113 @@
+/* ===== EDIT THIS BLOCK ONLY ===== */
 const SITE = {
+  url: "https://singhraul.github.io/RichHabitsDaily",
   facebook: "https://www.facebook.com/TheRichHabitsDaily",
   email: "sheevendra.singhraul@gmail.com",
+  phone: "+91 70007 17897",
   whatsapp: "917000717897",
   newsletter: "",
-  habits: [
-    "Review today’s spending",
-    "Move ₹500 to savings",
-    "Learn for 20 minutes",
-    "Finish one priority",
-    "Write tomorrow’s plan"
-  ]
+  goatcounter: ""
 };
+/* ================================ */
 
 const $ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
 $('[data-link="facebook"]').forEach(link => link.href = SITE.facebook);
 $('[data-link="email"]').forEach(link => link.href = "mailto:" + SITE.email);
+$('[data-text="phone"]').forEach(item => item.textContent = SITE.phone);
+$('[data-text="email"]').forEach(item => item.textContent = SITE.email);
+$('[data-link="whatsapp"]').forEach(link => link.href = "https://wa.me/" + SITE.whatsapp);
 $('[data-year]').forEach(item => item.textContent = new Date().getFullYear());
 
-$("[data-newsletter]").forEach(form => {
-  if (!SITE.newsletter) return;
-  form.action = "https://buttondown.com/api/emails/embed-subscribe/" + SITE.newsletter;
-});
+const themeKey = "rh-theme";
+const storedTheme = localStorage.getItem(themeKey);
+if (storedTheme === "dark" || (!storedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+  document.body.classList.add("dark");
+}
+const headerInner = document.querySelector(".header-inner");
+if (headerInner) {
+  const themeButton = document.createElement("button");
+  themeButton.type = "button";
+  themeButton.className = "theme-button";
+  themeButton.setAttribute("aria-label", "Toggle dark mode");
+  themeButton.textContent = document.body.classList.contains("dark") ? "Light" : "Dark";
+  themeButton.addEventListener("click", () => {
+    const dark = document.body.classList.toggle("dark");
+    localStorage.setItem(themeKey, dark ? "dark" : "light");
+    themeButton.textContent = dark ? "Light" : "Dark";
+  });
+  headerInner.appendChild(themeButton);
+}
 
-const habitList = document.getElementById("habitsList");
-const count = document.getElementById("count");
-const streakCount = document.getElementById("streakCount");
+const menuButton = document.querySelector(".menu-button");
+const mobileMenu = document.querySelector(".mobile-nav");
+if (menuButton && mobileMenu) {
+  menuButton.addEventListener("click", () => {
+    const open = menuButton.getAttribute("aria-expanded") === "true";
+    menuButton.setAttribute("aria-expanded", String(!open));
+    mobileMenu.hidden = open;
+  });
+}
 
-if (habitList) {
-  const today = new Date().toISOString().slice(0, 10);
-  const storageKey = "fortune-habits-" + today;
-  let completed = [];
-
-  try {
-    completed = JSON.parse(localStorage.getItem(storageKey) || "[]");
-  } catch {
-    completed = [];
-  }
-
-  const renderHabits = () => {
-    habitList.innerHTML = "";
-
-    SITE.habits.forEach((text, index) => {
-      const item = document.createElement("button");
-      item.type = "button";
-      item.className = "habit-item" + (completed.includes(index) ? " done" : "");
-      item.setAttribute("aria-pressed", completed.includes(index) ? "true" : "false");
-      item.innerHTML =
-        '<span class="habit-check" aria-hidden="true">✓</span>' +
-        "<strong>" + text + "</strong>";
-      item.addEventListener("click", () => {
-        completed = completed.includes(index)
-          ? completed.filter(value => value !== index)
-          : [...completed, index];
-        try { localStorage.setItem(storageKey, JSON.stringify(completed)); } catch {}
-        renderHabits();
-      });
-      habitList.appendChild(item);
+const newsletterForms = $("[data-newsletter]");
+newsletterForms.forEach(form => {
+  if (!SITE.newsletter) {
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const toast = document.querySelector(".toast");
+      if (toast) {
+        toast.textContent = "Newsletter signup is coming soon.";
+        toast.classList.add("show");
+        window.setTimeout(() => toast.classList.remove("show"), 2600);
+      }
     });
-
-    if (count) count.textContent = completed.length + " of " + SITE.habits.length;
-  };
-
-  renderHabits();
-
-  const streakBase = 7;
-  if (streakCount) streakCount.textContent = completed.length === SITE.habits.length ? String(streakBase + 1) : String(streakBase);
-}
-
-$("[data-period]").forEach(button => {
-  button.addEventListener("click", () => {
-    $("[data-period]").forEach(item => item.classList.remove("active"));
-    button.classList.add("active");
-  });
+  } else {
+    form.action = "https://buttondown.com/api/emails/embed-subscribe/" + SITE.newsletter;
+  }
 });
 
-const addHabit = document.getElementById("addHabit");
-const toast = document.querySelector(".toast");
-if (addHabit) {
-  addHabit.addEventListener("click", () => {
-    document.getElementById("habits")?.scrollIntoView({ behavior: "smooth", block: "center" });
-    if (toast) {
-      toast.textContent = "Choose a habit below to get started";
-      toast.classList.add("show");
-      window.setTimeout(() => toast.classList.remove("show"), 2400);
-    }
-  });
+if (SITE.goatcounter) {
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = "https://gc.zgo.at/count.js";
+  script.dataset.goatcounter = "https://" + SITE.goatcounter + ".goatcounter.com/count";
+  document.head.appendChild(script);
 }
 
-const newsletterForm = document.querySelector("[data-newsletter]");
-if (newsletterForm && !SITE.newsletter) {
-  newsletterForm.addEventListener("submit", event => {
-    event.preventDefault();
-    const input = newsletterForm.querySelector("input");
-    if (!input?.checkValidity()) {
-      input?.reportValidity();
-      return;
-    }
-    if (toast) {
-      toast.textContent = "You’re on the list";
-      toast.classList.add("show");
-      window.setTimeout(() => toast.classList.remove("show"), 2400);
-    }
-    newsletterForm.reset();
-  });
+const habitList = document.getElementById("habitList");
+if (habitList) {
+  const habits = ["Review one expense", "Move money to savings", "Learn for 10 minutes"];
+  const today = new Date().toISOString().slice(0, 10);
+  const key = "rh-daily-" + today;
+  let completed = [];
+  try { completed = JSON.parse(localStorage.getItem(key) || "[]"); } catch { completed = []; }
+
+  const render = () => {
+    habitList.innerHTML = "";
+    habits.forEach((habit, index) => {
+      const label = document.createElement("label");
+      label.className = "habit-item";
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.checked = completed.includes(index);
+      input.addEventListener("change", () => {
+        completed = input.checked
+          ? [...completed, index]
+          : completed.filter(value => value !== index);
+        try { localStorage.setItem(key, JSON.stringify(completed)); } catch {}
+        render();
+      });
+      const box = document.createElement("span");
+      box.className = "habit-box";
+      box.setAttribute("aria-hidden", "true");
+      box.textContent = "✓";
+      const text = document.createElement("span");
+      text.textContent = habit;
+      label.append(input, box, text);
+      habitList.appendChild(label);
+    });
+    document.getElementById("habitCount").textContent = completed.length + " of " + habits.length;
+    document.getElementById("habitProgress").style.width = (completed.length / habits.length * 100) + "%";
+  };
+  render();
 }
