@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://singhraul.github.io/RichHabitsDaily/sitemap.xml
-User-agent: *
-Allow: /
 
 Sitemap: https://singhraul.github.io/RichHabitsDaily/sitemap.xml
