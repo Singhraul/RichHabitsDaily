@@ -173,6 +173,9 @@ img, svg { max-width: 100%; }
 .toc a { display: block; margin: 7px 0; color: var(--muted); text-decoration: none; font-size: 12px; }
 .article-sidebar { position: sticky; top: 100px; align-self: start; }
 .disclosure { border-left: 3px solid var(--gold); padding: 12px 14px; background: var(--gold-pale); color: var(--ink); font-size: 12px; }
+.article-related { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 24px; }
+.article-related h2 { margin: 0 0 12px; }
+.article-newsletter { width: 100%; margin: 36px 0 0; grid-template-columns: 1fr 420px; }
 
 .text-page { max-width: 800px; margin: 0 auto; padding: 56px 24px 80px; }
 .text-page h1 { font: 800 clamp(38px,6vw,58px)/1.08 var(--head); letter-spacing: -.045em; }
